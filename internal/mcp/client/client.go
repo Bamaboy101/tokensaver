@@ -85,8 +85,8 @@ func NewStdio(ctx context.Context, command string, args ...string) (*stdioClient
 
 	c.cmd = exec.CommandContext(ctx, command, args...)
 	c.cmd.Env = append(os.Environ(),
-		"TOKENTSAVER_DISABLE_EXEC=1",
-		"TOKENTSAVER_LOG_LEVEL=info",
+		"TOKENSAVER_DISABLE_EXEC=1",
+		"TOKENSAVER_LOG_LEVEL=info",
 	)
 
 	stdin, err := c.cmd.StdinPipe()

@@ -12,35 +12,38 @@ This document describes how to register and use TokenSaver as a project-scoped M
 ### 1. Back up OMP config
 
 ```bash
-cp ~/.config/omp/mcp_servers.json ~/.config/omp/mcp_servers.json.backup.$(date +%s)
+omp config list > ~/.omp/agent/config.backup.$(date +%s).yml
 ```
 
 ### 2. Add project-scoped server registration
 
-Edit `~/.config/omp/mcp_servers.json` and add under the `project_servers` key (or create if it doesn't exist):
+Configure via OMP config (global or project scope):
 
-```json
-{
-  "project_servers": {
-    "~/tokensaver": {
-      "tokensaver": {
-        "command": "/Users/rimshamalik/tokensaver/tokensaver",
-        "args": ["serve"],
-        "env": {
-          "TOKENTSAVER_CCR_DB": "/Users/rimshamalik/tokensaver/.tmp/omp-ccr.db",
-          "TOKENTSAVER_DISABLE_EXEC": "1",
-          "TOKENTSAVER_LOG_LEVEL": "info"
-        }
-      }
-    }
-  }
-}
+**Global config (recommended):**
+```bash
+omp config set mcp.allowedServers '["tokensaver"]'
+omp config set task.agentMcp '{"tokensaver": ["tokensaver"]}'
 ```
+
+**Project config (.omp/config.yml in ~/tokensaver):**
+```yaml
+mcp:
+  servers:
+    tokensaver:
+      command: "/Users/rimshamalik/tokensaver/tokensaver"
+      args: ["serve"]
+      env:
+        TOKENSAVER_CCR_DB: "/Users/rimshamalik/tokensaver/.tmp/omp-ccr.db"
+        TOKENSAVER_DISABLE_EXEC: "1"
+        TOKENSAVER_LOG_LEVEL: "info"
+```
+
+**Note**: The confirmed absolute binary path on this machine is `/Users/rimshamalik/tokensaver/tokensaver`
 
 **Important notes:**
 - The server is scoped to `~/tokensaver` only — it will NOT be available in other projects (including `~/silvermint`)
-- `TOKENTSAVER_CCR_DB` points to a project-local recovery database
-- `TOKENTSAVER_DISABLE_EXEC=1` ensures no command execution (security)
+- `TOKENSAVER_CCR_DB` points to a project-local recovery database
+- `TOKENSAVER_DISABLE_EXEC=1` ensures no command execution (security)
 - Recovery database files get permissions 0600 and are never committed
 
 ### 3. Verify registration
@@ -49,14 +52,19 @@ Start an OMP session in `~/tokensaver`:
 
 ```bash
 cd ~/tokensaver
-omp
+OMP_PROJECT_ID=tokensaver OMP_ALLOWED_ROOT=/Users/rimshamalik/tokensaver omp
 ```
 
 In the OMP session, the TokenSaver tools should be available:
-- `tokensaver_compress` — Compress a payload
-- `tokensaver_retrieve` — Retrieve original by handle
-- `tokensaver_filter` — Apply filter pack
-- `tokensaver_stats` — Show statistics
+- `mcp__tokensaver_compress` — Compress a payload
+- `mcp__tokensaver_retrieve` — Retrieve original by handle
+- `mcp__tokensaver_filter` — Apply filter pack
+- `mcp__tokensaver_stats` — Show statistics
+
+If tools don't appear, mount the server:
+```bash
+o2ctl mcp mount tokensaver -- /Users/rimshamalik/tokensaver/tokensaver serve
+```
 
 ### 4. Verify isolation
 
@@ -64,7 +72,7 @@ Start an OMP session OUTSIDE `~/tokensaver` (e.g., in `~/silvermint` or any othe
 
 ```bash
 cd ~/silvermint
-omp
+OMP_PROJECT_ID=silvermint OMP_ALLOWED_ROOT=/Users/rimshamalik/silvermint omp
 ```
 
 The TokenSaver tools should NOT be listed.
@@ -122,17 +130,17 @@ To remove TokenSaver from OMP:
 
 ### Permission denied
 - Ensure `~/.tokensaver` directory exists and is writable
-- Check `TOKENTSAVER_CCR_DB` path is writable
+- Check `TOKENSAVER_CCR_DB` path is writable
 
 ## Configuration Reference
 
 | Environment Variable | Default | Description |
 |---------------------|---------|-------------|
-| `TOKENTSAVER_CCR_DB` | `~/.tokensaver/ccr.db` | Recovery database path |
-| `TOKENTSAVER_DISABLE_EXEC` | `1` | Disable command execution (1=disabled) |
-| `TOKENTSAVER_LOG_LEVEL` | `info` | Log level (debug, info, warn, error) |
-| `TOKENTSAVER_CCR_MAX_BYTES` | `536870912` | Max storage bytes (512 MiB) |
-| `TOKENTSAVER_LOG_LEVEL` | `info` | stderr log level |
+| `TOKENSAVER_CCR_DB` | `~/.tokensaver/ccr.db` | Recovery database path |
+| `TOKENSAVER_DISABLE_EXEC` | `1` | Disable command execution (1=disabled) |
+| `TOKENSAVER_LOG_LEVEL` | `info` | Log level (debug, info, warn, error) |
+| `TOKENSAVER_CCR_MAX_BYTES` | `536870912` | Max storage bytes (512 MiB) |
+| `TOKENSAVER_LOG_LEVEL` | `info` | stderr log level |
 
 ## Example Workflow
 

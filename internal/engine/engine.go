@@ -57,7 +57,7 @@ func New() (*Engine, error) {
 
 func getCCRPath() string {
 	// Check environment variable
-	if path := os.Getenv("TOKENTSAVER_CCR_DB"); path != "" {
+	if path := os.Getenv("TOKENSAVER_CCR_DB"); path != "" {
 		return path
 	}
 	// Default to ~/.tokensaver/ccr.db

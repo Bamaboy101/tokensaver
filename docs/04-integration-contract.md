@@ -213,21 +213,21 @@ An application that already intercepts model traffic can call `tokensaver_compre
 
 ### E. Shared recovery across systems
 
-Point multiple clients/servers at the same CCR path (`TOKENTSAVER_CCR_DB`). Handles then resolve across processes and across other systems using the same client library.
+Point multiple clients/servers at the same CCR path (`TOKENSAVER_CCR_DB`). Handles then resolve across processes and across other systems using the same client library.
 
 ## 6. Configuration
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `TOKENTSAVER_CCR_DB` | `~/.tokensaver/ccr.db` | Recovery database path |
-| `TOKENTSAVER_CCR_MAX_BYTES` | `536870912` (512 MiB) | Retained payload budget |
-| `TOKENTSAVER_CCR_EPHEMERAL` | unset | `1` ⇒ in-memory recovery (no disk) |
-| `TOKENTSAVER_HOME` | `~/.tokensaver` | Base directory for state |
-| `TOKENTSAVER_LOG_LEVEL` | `info` | stderr log level; stdout stays protocol-only |
-| `TOKENTSAVER_HTTP_ADDR` | unset | Loopback bind address for HTTP transport |
-| `TOKENTSAVER_PIPELINE` | unset | Path to `pipeline.toml` |
-| `TOKENTSAVER_POLICY` | `default` | Named policy used when a call omits `policy` |
-| `TOKENTSAVER_DISABLE_EXEC` | `1` by default in v1 | Blocks command execution entirely |
+| `TOKENSAVER_CCR_DB` | `~/.tokensaver/ccr.db` | Recovery database path |
+| `TOKENSAVER_CCR_MAX_BYTES` | `536870912` (512 MiB) | Retained payload budget |
+| `TOKENSAVER_CCR_EPHEMERAL` | unset | `1` ⇒ in-memory recovery (no disk) |
+| `TOKENSAVER_HOME` | `~/.tokensaver` | Base directory for state |
+| `TOKENSAVER_LOG_LEVEL` | `info` | stderr log level; stdout stays protocol-only |
+| `TOKENSAVER_HTTP_ADDR` | unset | Loopback bind address for HTTP transport |
+| `TOKENSAVER_PIPELINE` | unset | Path to `pipeline.toml` |
+| `TOKENSAVER_POLICY` | `default` | Named policy used when a call omits `policy` |
+| `TOKENSAVER_DISABLE_EXEC` | `1` by default in v1 | Blocks command execution entirely |
 
 ## 7. Versioning and compatibility
 
