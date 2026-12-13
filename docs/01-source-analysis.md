@@ -2,8 +2,8 @@
 
 Status: research complete. No implementation started.
 Sources studied in place:
-- Caveman: `/Users/rimshamalik/Downloads/caveman-main`
-- RTK: `/Users/rimshamalik/Downloads/rtk-develop`
+- Caveman: `~/caveman-main`
+- RTK: `~/rtk-develop`
 
 ## 1. What each system actually is
 
