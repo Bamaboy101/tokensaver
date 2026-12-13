@@ -1,9 +1,9 @@
 mcp:
   servers:
     tokensaver:
-      command: "/Users/rimshamalik/tokensaver/tokensaver"
+      command: "~/tokensaver/tokensaver"
       args: ["serve"]
       env:
-        TOKENSAVER_CCR_DB: "/Users/rimshamalik/tokensaver/.tmp/omp-ccr.db"
+        TOKENSAVER_CCR_DB: "~/tokensaver/.tmp/omp-ccr.db"
         TOKENSAVER_DISABLE_EXEC: "1"
         TOKENSAVER_LOG_LEVEL: "info"

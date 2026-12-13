@@ -1,0 +1,36 @@
+TokenSaver
+Copyright 2026 TokenSaver Authors
+
+This product includes the following third-party software:
+
+1. mmap-go (github.com/edsrzf/mmap-go) v1.2.0
+   Copyright (c) 2011, Evan Shaw <edsrzf@gmail.com>
+   BSD-3-Clause License
+   Source: https://github.com/edsrzf/mmap-go
+
+2. modernc.org/sqlite v1.64.0
+   Copyright (c) 2017 The Sqlite Authors
+   BSD-3-Clause License
+   Source: https://modernc.org/sqlite
+
+The following indirect dependencies are also included (all permissive licenses):
+- github.com/dustin/go-humanize v1.1.0 (BSD-3-Clause)
+- github.com/google/uuid v1.6.0 (BSD-3-Clause)
+- github.com/mattn/go-isatty v0.0.24 (MIT)
+- github.com/ncruces/go-strftime v1.1.0 (MIT)
+- github.com/remyoudompheng/bigfft v0.0.0-20230129092748-24d4a6f8daec (MIT)
+- golang.org/x/sys v0.49.0 (BSD-3-Clause)
+- modernc.org/libc v1.80.1 (BSD-3-Clause)
+- modernc.org/mathutil v1.7.1 (BSD-3-Clause)
+- modernc.org/memory v1.12.1 (BSD-3-Clause)
+- modernc.org/opt v0.2.0 (BSD-3-Clause)
+- modernc.org/fileutil v1.4.0 (BSD-3-Clause)
+- golang.org/x/sync (BSD-3-Clause)
+- golang.org/x/mod (BSD-3-Clause)
+- golang.org/x/tools (BSD-3-Clause)
+- github.com/hashicorp/golang-lru/v2 (MPL-2.0)
+- github.com/google/pprof (BSD-3-Clause)
+
+All dependencies use permissive licenses (MIT, Apache 2.0, BSD-3-Clause, MPL-2.0).
+No GPL, AGPL, or other copyleft licenses are present.
+No BUSL-1.1 or other non-permissive licenses are present in the dependency tree.
