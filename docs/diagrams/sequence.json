@@ -1,0 +1,359 @@
+{
+ "schema_version": 1,
+ "diagram_type": "sequence",
+ "meta": {
+  "title": "Compress, then recover the original",
+  "locale": "en",
+  "output": "sequence.html",
+  "quality_profile": "showcase",
+  "column_fit": "spread",
+  "legend": {
+   "entries": {
+    "security": {
+     "label": "guard"
+    }
+   }
+  },
+  "repository": {
+   "url": "https://github.com/Bamaboy101/tokensaver",
+   "revision": "2be022685887532a87846671f5e98d5bf2a31bd9"
+  }
+ },
+ "participants": [
+  {
+   "id": "caller",
+   "type": "external",
+   "label": "MCP caller",
+   "sublabel": "stdio or HTTP",
+   "sources": [
+    {
+     "path": "internal/mcp/server/server.go",
+     "line": 164,
+     "end_line": 179
+    }
+   ]
+  },
+  {
+   "id": "server",
+   "type": "backend",
+   "label": "MCP server",
+   "sublabel": "4 tools",
+   "sources": [
+    {
+     "path": "internal/mcp/server/server.go",
+     "line": 228,
+     "end_line": 265
+    }
+   ]
+  },
+  {
+   "id": "engine",
+   "type": "backend",
+   "label": "Engine",
+   "sublabel": "compress path",
+   "sources": [
+    {
+     "path": "internal/engine/engine.go",
+     "line": 68,
+     "end_line": 196
+    }
+   ]
+  },
+  {
+   "id": "methods",
+   "type": "backend",
+   "label": "Methods",
+   "sublabel": "per content type",
+   "sources": [
+    {
+     "path": "internal/engine/methods.go",
+     "line": 26,
+     "end_line": 60
+    }
+   ]
+  },
+  {
+   "id": "store",
+   "type": "database",
+   "label": "Recovery store",
+   "sublabel": "SQLite",
+   "sources": [
+    {
+     "path": "internal/ccr/store.go",
+     "line": 174,
+     "end_line": 215
+    }
+   ]
+  }
+ ],
+ "segments": [
+  {
+   "from": 150,
+   "to": 400,
+   "label": "Compress"
+  },
+  {
+   "from": 415,
+   "to": 515,
+   "label": "Guards: no handle returned"
+  },
+  {
+   "from": 530,
+   "to": 700,
+   "label": "Retrieve"
+  }
+ ],
+ "messages": [
+  {
+   "id": "m180",
+   "from": "caller",
+   "to": "server",
+   "y": 180,
+   "label": "tokensaver_compress",
+   "citations": [
+    {
+     "path": "internal/mcp/server/server.go",
+     "line": 268,
+     "end_line": 288
+    }
+   ],
+   "variant": "emphasis"
+  },
+  {
+   "id": "m210",
+   "from": "server",
+   "to": "engine",
+   "y": 210,
+   "label": "Compress(input)",
+   "citations": [
+    {
+     "path": "internal/mcp/server/server.go",
+     "line": 280,
+     "end_line": 285
+    }
+   ],
+   "variant": "emphasis"
+  },
+  {
+   "id": "m240",
+   "from": "engine",
+   "to": "methods",
+   "y": 240,
+   "label": "detect type, run chain",
+   "citations": [
+    {
+     "path": "internal/engine/engine.go",
+     "line": 75,
+     "end_line": 119
+    }
+   ]
+  },
+  {
+   "id": "m270",
+   "from": "methods",
+   "to": "engine",
+   "y": 270,
+   "label": "output",
+   "citations": [
+    {
+     "path": "internal/engine/engine.go",
+     "line": 113,
+     "end_line": 119
+    }
+   ],
+   "variant": "return"
+  },
+  {
+   "id": "m300",
+   "from": "engine",
+   "to": "store",
+   "y": 300,
+   "label": "last step lossy: save original",
+   "citations": [
+    {
+     "path": "internal/engine/engine.go",
+     "line": 147,
+     "end_line": 159
+    }
+   ],
+   "variant": "security"
+  },
+  {
+   "id": "m330",
+   "from": "store",
+   "to": "engine",
+   "y": 330,
+   "label": "tsr_ handle",
+   "citations": [
+    {
+     "path": "internal/ccr/store.go",
+     "line": 200,
+     "end_line": 215
+    }
+   ],
+   "variant": "return"
+  },
+  {
+   "id": "m360",
+   "from": "engine",
+   "to": "server",
+   "y": 360,
+   "label": "output and handle",
+   "citations": [
+    {
+     "path": "internal/engine/engine.go",
+     "line": 183,
+     "end_line": 195
+    }
+   ],
+   "variant": "return"
+  },
+  {
+   "id": "m385",
+   "from": "server",
+   "to": "caller",
+   "y": 385,
+   "label": "result",
+   "citations": [
+    {
+     "path": "internal/mcp/server/server.go",
+     "line": 288,
+     "end_line": 300
+    }
+   ],
+   "variant": "return"
+  },
+  {
+   "id": "m450",
+   "from": "engine",
+   "to": "server",
+   "y": 450,
+   "label": "store failed: original input",
+   "citations": [
+    {
+     "path": "internal/engine/engine.go",
+     "line": 159,
+     "end_line": 177
+    }
+   ],
+   "variant": "return"
+  },
+  {
+   "id": "m490",
+   "from": "engine",
+   "to": "server",
+   "y": 490,
+   "label": "other steps: output, no handle",
+   "citations": [
+    {
+     "path": "internal/engine/engine.go",
+     "line": 147,
+     "end_line": 157
+    },
+    {
+     "path": "internal/engine/engine.go",
+     "line": 183,
+     "end_line": 195
+    }
+   ],
+   "variant": "return"
+  },
+  {
+   "id": "m560",
+   "from": "caller",
+   "to": "server",
+   "y": 560,
+   "label": "tokensaver_retrieve",
+   "citations": [
+    {
+     "path": "internal/mcp/server/server.go",
+     "line": 304,
+     "end_line": 316
+    }
+   ],
+   "variant": "emphasis"
+  },
+  {
+   "id": "m590",
+   "from": "server",
+   "to": "engine",
+   "y": 590,
+   "label": "Retrieve(handle)",
+   "citations": [
+    {
+     "path": "internal/mcp/server/server.go",
+     "line": 314,
+     "end_line": 314
+    },
+    {
+     "path": "internal/engine/engine.go",
+     "line": 224,
+     "end_line": 228
+    }
+   ]
+  },
+  {
+   "id": "m620",
+   "from": "engine",
+   "to": "store",
+   "y": 620,
+   "label": "load by handle",
+   "citations": [
+    {
+     "path": "internal/ccr/store.go",
+     "line": 220,
+     "end_line": 240
+    }
+   ]
+  },
+  {
+   "id": "m650",
+   "from": "store",
+   "to": "engine",
+   "y": 650,
+   "label": "bytes if SHA256 matches",
+   "citations": [
+    {
+     "path": "internal/ccr/store.go",
+     "line": 242,
+     "end_line": 251
+    }
+   ],
+   "variant": "security"
+  },
+  {
+   "id": "m680",
+   "from": "server",
+   "to": "caller",
+   "y": 680,
+   "label": "original, or unknown / corrupt error",
+   "citations": [
+    {
+     "path": "internal/mcp/server/server.go",
+     "line": 315,
+     "end_line": 340
+    }
+   ],
+   "variant": "return"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "rose",
+   "title": "Read before trusting",
+   "items": [
+    "Line dedup and line number stripping drop text",
+    "If no lossy step runs last, nothing is saved",
+    "Keep your own copy when every byte matters"
+   ]
+  },
+  {
+   "dot": "cyan",
+   "title": "Retrieve",
+   "items": [
+    "The query argument returns the whole original",
+    "verify_only reports the stored size and hash"
+   ]
+  }
+ ]
+}

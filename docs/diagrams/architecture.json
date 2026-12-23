@@ -1,0 +1,316 @@
+{
+ "schema_version": 1,
+ "diagram_type": "architecture",
+ "meta": {
+  "title": "TokenSaver architecture",
+  "locale": "en",
+  "output": "architecture.html",
+  "quality_profile": "showcase",
+  "repository": {
+   "url": "https://github.com/Bamaboy101/tokensaver",
+   "revision": "2be022685887532a87846671f5e98d5bf2a31bd9"
+  }
+ },
+ "layout": {
+  "mode": "auto"
+ },
+ "components": [
+  {
+   "id": "caller",
+   "type": "external",
+   "label": "MCP caller",
+   "sublabel": "Sends JSON RPC",
+   "sources": [
+    {
+     "path": "internal/mcp/server/server.go",
+     "line": 120,
+     "end_line": 162
+    },
+    {
+     "path": "internal/mcp/server/server.go",
+     "line": 406,
+     "end_line": 423
+    }
+   ]
+  },
+  {
+   "id": "cli",
+   "type": "backend",
+   "label": "Client CLI",
+   "sublabel": "tokensaver client",
+   "sources": [
+    {
+     "path": "cmd/tokensaver/cli.go",
+     "line": 17,
+     "end_line": 70
+    },
+    {
+     "path": "internal/mcp/client/client.go",
+     "line": 87,
+     "end_line": 133
+    }
+   ]
+  },
+  {
+   "id": "server",
+   "type": "backend",
+   "label": "MCP server",
+   "sublabel": "4 tools, stdio or HTTP",
+   "sources": [
+    {
+     "path": "internal/mcp/server/server.go",
+     "line": 63,
+     "end_line": 117
+    },
+    {
+     "path": "internal/mcp/server/server.go",
+     "line": 228,
+     "end_line": 265
+    },
+    {
+     "path": "internal/mcp/server/server.go",
+     "line": 406,
+     "end_line": 423
+    }
+   ]
+  },
+  {
+   "id": "engine",
+   "type": "backend",
+   "label": "Engine",
+   "sublabel": "Compress, retrieve",
+   "sources": [
+    {
+     "path": "internal/engine/engine.go",
+     "line": 68,
+     "end_line": 196
+    },
+    {
+     "path": "internal/engine/engine.go",
+     "line": 213,
+     "end_line": 229
+    }
+   ]
+  },
+  {
+   "id": "detector",
+   "type": "backend",
+   "label": "Detector",
+   "sublabel": "Guesses content type",
+   "sources": [
+    {
+     "path": "internal/engine/detector.go",
+     "line": 79,
+     "end_line": 122
+    }
+   ]
+  },
+  {
+   "id": "methods",
+   "type": "backend",
+   "label": "Method registry",
+   "sublabel": "13 transforms",
+   "sources": [
+    {
+     "path": "internal/engine/methods.go",
+     "line": 26,
+     "end_line": 60
+    }
+   ]
+  },
+  {
+   "id": "counter",
+   "type": "backend",
+   "label": "Token counter",
+   "sublabel": "Bytes / 4 estimate",
+   "sources": [
+    {
+     "path": "internal/core/tokens.go",
+     "line": 60,
+     "end_line": 67
+    }
+   ]
+  },
+  {
+   "id": "store",
+   "type": "security",
+   "label": "Recovery store",
+   "sublabel": "SHA256 checked reads",
+   "sources": [
+    {
+     "path": "internal/ccr/store.go",
+     "line": 174,
+     "end_line": 215
+    },
+    {
+     "path": "internal/ccr/store.go",
+     "line": 232,
+     "end_line": 251
+    }
+   ]
+  },
+  {
+   "id": "db",
+   "type": "database",
+   "label": "SQLite file",
+   "sublabel": "ccr.db",
+   "sources": [
+    {
+     "path": "internal/engine/engine.go",
+     "line": 58,
+     "end_line": 66
+    },
+    {
+     "path": "internal/ccr/store.go",
+     "line": 95,
+     "end_line": 125
+    }
+   ]
+  }
+ ],
+ "boundaries": [
+  {
+   "kind": "region",
+   "label": "tokensaver process",
+   "wraps": [
+    "server",
+    "engine",
+    "detector",
+    "methods",
+    "counter",
+    "store"
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "from": "caller",
+   "to": "server",
+   "label": "tool calls",
+   "citations": [
+    {
+     "path": "internal/mcp/server/server.go",
+     "line": 164,
+     "end_line": 179
+    }
+   ],
+   "variant": "emphasis"
+  },
+  {
+   "from": "cli",
+   "to": "server",
+   "label": "spawns, stdio",
+   "citations": [
+    {
+     "path": "internal/mcp/client/client.go",
+     "line": 87,
+     "end_line": 133
+    }
+   ]
+  },
+  {
+   "from": "server",
+   "to": "engine",
+   "label": "arguments",
+   "citations": [
+    {
+     "path": "internal/mcp/server/server.go",
+     "line": 268,
+     "end_line": 300
+    }
+   ],
+   "variant": "emphasis"
+  },
+  {
+   "from": "engine",
+   "to": "detector",
+   "label": "input type",
+   "citations": [
+    {
+     "path": "internal/engine/engine.go",
+     "line": 75,
+     "end_line": 80
+    }
+   ]
+  },
+  {
+   "from": "engine",
+   "to": "methods",
+   "label": "run chain",
+   "citations": [
+    {
+     "path": "internal/engine/engine.go",
+     "line": 85,
+     "end_line": 119
+    }
+   ]
+  },
+  {
+   "from": "engine",
+   "to": "counter",
+   "label": "count",
+   "citations": [
+    {
+     "path": "internal/engine/engine.go",
+     "line": 83,
+     "end_line": 83
+    },
+    {
+     "path": "internal/engine/engine.go",
+     "line": 108,
+     "end_line": 108
+    }
+   ]
+  },
+  {
+   "from": "engine",
+   "to": "store",
+   "label": "lossy original",
+   "citations": [
+    {
+     "path": "internal/engine/engine.go",
+     "line": 147,
+     "end_line": 177
+    }
+   ],
+   "variant": "emphasis"
+  },
+  {
+   "from": "store",
+   "to": "db",
+   "label": "read, write",
+   "citations": [
+    {
+     "path": "internal/ccr/store.go",
+     "line": 204,
+     "end_line": 215
+    },
+    {
+     "path": "internal/ccr/store.go",
+     "line": 232,
+     "end_line": 251
+    }
+   ],
+   "variant": "emphasis"
+  }
+ ],
+ "cards": [
+  {
+   "dot": "amber",
+   "title": "When a handle exists",
+   "items": [
+    "Only if the last applied method is marked lossy",
+    "Other methods can still remove text, with no handle"
+   ]
+  },
+  {
+   "dot": "rose",
+   "title": "Limits",
+   "items": [
+    "Input limit 16 MiB",
+    "Store budget 512 MiB, old rows are evicted",
+    "HTTP mode has no authentication"
+   ]
+  }
+ ]
+}
